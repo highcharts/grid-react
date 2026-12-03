@@ -18,7 +18,7 @@
 
 - **Options or JSX** - Pass a Grid `options` object, compose with React components such as `Data`, `Column`, `Caption`, and `Pagination`, or mix both
 - **Self-Contained Package** - Grid setup, cleanup, and CSS are handled for you
-- **Built for Large Tables** - Row virtualization keeps scrolling smooth with thousands of records
+- **Built for Large Tables** - Row and column virtualization keep scrolling smooth with thousands of records and hundreds of columns
 - **Interactive by Default** - Sorting, filtering, and pagination without extra libraries
 - **Accessibility First** - Renders a semantic HTML table with keyboard navigation and screen reader support
 - **CSS Theming** - Customize appearance with CSS variables and class names that fit your app

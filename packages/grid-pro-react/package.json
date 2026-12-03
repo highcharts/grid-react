@@ -1,7 +1,7 @@
 {
     "name": "@highcharts/grid-pro-react",
     "version": "3.3.0",
-    "description": "Official React data grid component for Highcharts Grid Pro. Editable React table with validation, sparklines, events, sorting, filtering and row virtualization.",
+    "description": "Official React data grid component for Highcharts Grid Pro. Editable React table with validation, sparklines, events, sorting, filtering and row/column virtualization.",
     "type": "module",
     "main": "dist/index.js",
     "module": "dist/index.js",

@@ -1,7 +1,7 @@
 {
     "name": "@highcharts/grid-lite-react",
     "version": "3.3.0",
-    "description": "Official React data grid component for Highcharts Grid Lite. Free, fast and accessible React table with sorting, filtering, pagination and row virtualization.",
+    "description": "Official React data grid component for Highcharts Grid Lite. Free, fast and accessible React table with sorting, filtering, pagination and row/column virtualization.",
     "type": "module",
     "main": "dist/index.js",
     "module": "dist/index.js",
