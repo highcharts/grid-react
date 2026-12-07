@@ -21,7 +21,7 @@ This is the working repository for the Grid React packages. If you want to use G
 - **Options or JSX** - Pass a Grid `options` object, compose with React components such as `Data`, `Column`, `Caption`, and `Pagination`, or mix both
 - **Lite and Pro** - Start with free Grid Lite, or use Grid Pro for editing, validation, sparklines, and events
 - **Self-Contained Packages** - Grid setup, cleanup, and CSS are handled for you
-- **Built for Large Tables** - Row virtualization keeps scrolling smooth with thousands of records
+- **Built for Large Tables** - Row and column virtualization keep scrolling smooth with thousands of records and hundreds of columns
 - **Accessibility First** - Semantic HTML tables with keyboard navigation and screen reader support
 - **TypeScript Ready** - First-class types for options, refs, events, and component props
 
@@ -46,7 +46,7 @@ npm install @highcharts/grid-lite-react
 npm install @highcharts/grid-pro-react
 ```
 
-> **Note:** The matching Grid Core package is included as a dependency. `react` and `react-dom` are peer dependencies and are installed automatically with npm v7+. Requires React 18 or higher.
+> **Note:** The matching Grid Core package (`@highcharts/grid-lite` or `@highcharts/grid-pro`), `react` and `react-dom` are peer dependencies. npm v7+ and pnpm v8+ install them automatically; with yarn, add the Grid Core package explicitly. Requires React 18 or higher.
 
 ## Quick Start
 
@@ -230,8 +230,7 @@ Highcharts Grid React components can be used in Next.js applications. Grid uses 
 - [Grid Lite React](./packages/grid-lite-react/README.md)
 - [Grid Pro React](./packages/grid-pro-react/README.md)
 - [Highcharts Grid with React](https://www.highcharts.com/docs/grid/frameworks/react)
-- [Highcharts Grid Lite](https://www.highcharts.com/docs/grid/getting-started/grid-lite)
-- [Highcharts Grid Pro](https://www.highcharts.com/docs/grid/getting-started/grid-pro)
+- [Highcharts Grid installation](https://www.highcharts.com/docs/grid/installation)
 - [Changelog](./CHANGELOG.md)
 - [Releasing](./RELEASING.md)
 
