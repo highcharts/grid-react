@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.1] - 2026-12-09
+
+### Bug Fixes
+- Fixed #32, grid key was ignored when defined in options. (#33) - 2026-11-13
+
+
 ## [3.3.0] - 2026-10-22
 
 ### Features
