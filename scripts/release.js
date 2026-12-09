@@ -337,7 +337,7 @@ async function main() {
     console.log(`\n${c.green}${c.bold}\u2705 Release v${newVersion} prepared!${c.reset}\n`);
     console.log(`${c.cyan}Next steps:${c.reset}`);
     console.log(`  ${c.bold}1.${c.reset} Review:  ${c.dim}git show HEAD${c.reset}`);
-    console.log(`  ${c.bold}2.${c.reset} Push:    ${c.dim}git push && git push --tags${c.reset}`);
+    console.log(`  ${c.bold}2.${c.reset} Push:    ${c.dim}git push && git push origin v${newVersion}${c.reset}`);
     console.log(`  ${c.bold}3.${c.reset} Publish: ${c.dim}pnpm release${c.reset}`);
 }
 
