@@ -32,7 +32,17 @@ const dryRun = process.argv.includes('--dry-run');
 const ciMode = process.argv.includes('--ci');
 const versionArg = process.argv.find(arg => /^\d+\.\d+\.\d+/.test(arg));
 
-function exec(cmd, options = {}) {
+/**
+ * Executes a shell command and returns the trimmed stdout. If the command
+ * fails, returns null.
+ *
+ * @param {string} cmd The command to execute
+ * @param {*} options The options to pass to execSync. Defaults to
+ * { encoding: 'utf-8', cwd: ROOT_DIR }.
+ * @returns {string|null} The trimmed stdout of the command, or null if it
+ * failed
+ */
+function tryRun(cmd, options = {}) {
     try {
         return execSync(cmd, { encoding: 'utf-8', cwd: ROOT_DIR, ...options }).trim();
     } catch {
@@ -41,7 +51,10 @@ function exec(cmd, options = {}) {
 }
 
 function getLatestTag() {
-    const tag = exec('git describe --tags --abbrev=0 2>/dev/null');
+    const tag = tryRun('git describe --tags --abbrev=0', {
+        // Ignore stderr to avoid error messages if no tags exist
+        stdio: ['ignore', 'pipe', 'ignore']
+    });
     return tag;
 }
 
@@ -57,14 +70,14 @@ function getMergedPRs(sinceTag) {
 
     if (sinceTag) {
         // Get the date of the tag
-        const tagDate = exec(`git log -1 --format=%aI ${sinceTag}`);
+        const tagDate = tryRun(`git log -1 --format=%aI ${sinceTag}`);
         if (tagDate) {
             searchArg = `--search "merged:>=${tagDate.split('T')[0]}"`;
         }
     }
 
     const cmd = `gh pr list ${baseArgs} ${searchArg} --limit 100`;
-    const result = exec(cmd);
+    const result = tryRun(cmd);
 
     if (!result) {
         console.error(`${c.red}Failed to fetch PRs.${c.reset} Is GitHub CLI (gh) installed and authenticated?`);
@@ -75,7 +88,7 @@ function getMergedPRs(sinceTag) {
 
     // Filter out PRs merged before the tag if we have one
     if (sinceTag) {
-        const tagDate = exec(`git log -1 --format=%aI ${sinceTag}`);
+        const tagDate = tryRun(`git log -1 --format=%aI ${sinceTag}`);
         if (tagDate) {
             return prs.filter(pr => new Date(pr.mergedAt) > new Date(tagDate));
         }
@@ -315,16 +328,16 @@ async function main() {
 
     // Git commit and tag
     console.log(`\n${c.cyan}Creating git commit...${c.reset}`);
-    exec('git add CHANGELOG.md packages/*/package.json');
-    exec(`git commit -m "Release v${newVersion}"`);
+    tryRun('git add CHANGELOG.md packages/*/package.json');
+    tryRun(`git commit -m "Release v${newVersion}"`);
 
     console.log(`${c.cyan}Creating git tag ${c.bold}v${newVersion}${c.reset}${c.cyan}...${c.reset}`);
-    exec(`git tag v${newVersion}`);
+    tryRun(`git tag v${newVersion}`);
 
     console.log(`\n${c.green}${c.bold}\u2705 Release v${newVersion} prepared!${c.reset}\n`);
     console.log(`${c.cyan}Next steps:${c.reset}`);
     console.log(`  ${c.bold}1.${c.reset} Review:  ${c.dim}git show HEAD${c.reset}`);
-    console.log(`  ${c.bold}2.${c.reset} Push:    ${c.dim}git push && git push --tags${c.reset}`);
+    console.log(`  ${c.bold}2.${c.reset} Push:    ${c.dim}git push && git push origin v${newVersion}${c.reset}`);
     console.log(`  ${c.bold}3.${c.reset} Publish: ${c.dim}pnpm release${c.reset}`);
 }
 

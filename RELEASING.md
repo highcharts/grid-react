@@ -21,7 +21,7 @@ pnpm release:prepare
 
 # Review, push, publish
 git show HEAD
-git push && git push --tags
+git push && git push origin v{VERSION}
 pnpm release
 ```
 
