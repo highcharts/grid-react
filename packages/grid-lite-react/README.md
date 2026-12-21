@@ -110,6 +110,7 @@ The grid is rendered inside a container. You can pass layout and theme props dir
 ```jsx
 <Grid
   className="grid-shell"
+  containerProps={{ id: 'container' }}
   tableClassName="w-full"
   theme="hcg-theme-default"
 >
@@ -119,6 +120,7 @@ The grid is rendered inside a container. You can pass layout and theme props dir
 ```
 
 - `className` applies to the React mount container
+- `containerProps` sets other HTML attributes on the mount container, such as `id` or `style`
 - `tableClassName` applies to the rendered table
 - `theme` sets the Grid theme (`rendering.theme`)
 

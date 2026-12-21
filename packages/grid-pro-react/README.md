@@ -119,6 +119,7 @@ The grid is rendered inside a container. You can pass layout, theme, and Pro eve
 <Grid
   gridKey="YOUR-GRID-KEY"
   className="grid-shell"
+  containerProps={{ id: 'container' }}
   tableClassName="w-full"
   theme="hcg-theme-default"
   onAfterLoad={function () {
@@ -132,6 +133,7 @@ The grid is rendered inside a container. You can pass layout, theme, and Pro eve
 
 - `gridKey` sets the Grid Pro license key and overrides `options.gridKey` when both are set
 - `className` applies to the React mount container
+- `containerProps` sets other HTML attributes on the mount container, such as `id` or `style`
 - `tableClassName` applies to the rendered table
 - `theme` sets the Grid theme (`rendering.theme`)
 - `onAfterLoad` and other `on*` props map to Grid Pro events

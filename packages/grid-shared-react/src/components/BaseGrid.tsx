@@ -7,12 +7,20 @@
  *
  */
 
-import { useRef, useImperativeHandle, forwardRef, ForwardedRef, ReactNode } from 'react';
+import {
+    useRef,
+    useImperativeHandle,
+    forwardRef,
+    ForwardedRef,
+    HTMLAttributes,
+    ReactNode
+} from 'react';
 import {
     useGrid,
     GridType,
     GridInstance
 } from '../hooks/useGrid';
+import { mergeClassNames } from '../utils/mergeClassNames';
 
 /**
  * Ref handle exposed by Grid components.
@@ -39,6 +47,12 @@ export interface GridProps<TOptions> {
      * `.hcg-container`). Independent of `theme`.
      */
     className?: string;
+    /**
+     * Optional HTML attributes on the React mount container (parent of
+     * `.hcg-container`), such as `id` or `style`. A `className` given here
+     * is merged with the `className` prop.
+     */
+    containerProps?: HTMLAttributes<HTMLDivElement>;
     /**
      * Optional CSS class names mapped to Core `rendering.table.className` on
      * `.hcg-table`. Independent of `className` / `theme`.
@@ -75,13 +89,14 @@ export interface BaseGridProps<TOptions> {
     Grid: GridType<TOptions>;
     callback?: (grid: GridInstance<TOptions>) => void;
     className?: string;
+    containerProps?: HTMLAttributes<HTMLDivElement>;
 }
 
 export const BaseGrid = forwardRef(function BaseGrid<TOptions>(
     props: BaseGridProps<TOptions>,
     ref: ForwardedRef<GridRefHandle<TOptions>>
 ) {
-    const { options, Grid, callback, className } = props;
+    const { options, Grid, callback, className, containerProps } = props;
     const containerRef = useRef<HTMLDivElement>(null);
 
     const currGridRef = useGrid({
@@ -101,5 +116,11 @@ export const BaseGrid = forwardRef(function BaseGrid<TOptions>(
         []
     );
 
-    return <div ref={containerRef} className={className} />;
+    return (
+        <div
+            {...containerProps}
+            ref={containerRef}
+            className={mergeClassNames(containerProps?.className, className)}
+        />
+    );
 });

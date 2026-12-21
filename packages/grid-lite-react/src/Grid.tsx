@@ -30,6 +30,7 @@ export default function GridLite(props: GridProps<Options>) {
         callback,
         theme,
         className,
+        containerProps,
         tableClassName
     } = props;
     const { gridOptions, columnKey } = useDeclarativeGridOptions(
@@ -52,6 +53,7 @@ export default function GridLite(props: GridProps<Options>) {
             callback={callback}
             ref={gridRef}
             className={className}
+            containerProps={containerProps}
         />
     );
 }
