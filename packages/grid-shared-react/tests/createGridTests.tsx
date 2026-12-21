@@ -47,6 +47,37 @@ export function createGridTests<
             });
         });
 
+        it('applies containerProps to the mount container', async () => {
+            let gridInstance: GridInstance<TOptions> | null = null;
+
+            const { container } = render(
+                <GridComponent
+                    {...(componentProps as TComponentProps)}
+                    options={testOptions}
+                    className='grid-shell'
+                    containerProps={{
+                        id: 'container',
+                        className: 'extra',
+                        style: { height: '600px' }
+                    }}
+                    callback={(grid) => {
+                        gridInstance = grid;
+                    }}
+                />
+            );
+
+            const mount = container.firstChild as HTMLDivElement;
+
+            expect(mount.id).toBe('container');
+            expect(mount.className).toBe('extra grid-shell');
+            expect(mount.style.height).toBe('600px');
+
+            await waitFor(() => {
+                expect(gridInstance).not.toBeNull();
+            });
+            expect(mount.querySelector('.hcg-container')).not.toBeNull();
+        });
+
         it('provides grid instance via gridRef prop', async () => {
             let gridRef: React.RefObject<GridRefHandle<TOptions> | null>;
             let initialized = false;

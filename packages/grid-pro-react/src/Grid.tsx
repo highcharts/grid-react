@@ -25,7 +25,14 @@ import { buildGridOptions } from './utils/buildGridOptions';
  * Links to Grid.Options
  */
 export default function GridPro(props: GridProProps) {
-    const { gridRef, children, options, callback, className } = props;
+    const {
+        gridRef,
+        children,
+        options,
+        callback,
+        className,
+        containerProps
+    } = props;
     const { gridOptions, columnKey } = useDeclarativeGridOptions(
         children,
         options,
@@ -46,6 +53,7 @@ export default function GridPro(props: GridProProps) {
             callback={callback}
             ref={gridRef}
             className={className}
+            containerProps={containerProps}
         />
     );
 }
