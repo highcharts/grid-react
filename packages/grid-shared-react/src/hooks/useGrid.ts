@@ -56,10 +56,16 @@ export function useGrid<TOptions>({
     // after creation due to the cleanup setting this flag.
     const destroyOnInitRef = useRef(false);
 
-    // Keep callback ref in sync
-    callbackRef.current = callback;
+    // Latest options, read by init without making it an effect dependency.
+    const optionsRef = useRef(options);
 
-    // Effect for initialization - only depends on container and Grid
+    // Keep callback and options refs in sync
+    callbackRef.current = callback;
+    optionsRef.current = options;
+
+    // Effect for initialization - only depends on container and Grid.
+    // Options changes go through the update effect below; recreating the
+    // grid on them would lose sorting, filtering and scroll position (#37).
     useEffect(() => {
         const container = containerRef.current;
         if (!container) {
@@ -89,7 +95,8 @@ export function useGrid<TOptions>({
             try {
                 // Use pending options if available
                 // (from rapid updates during init)
-                const initOptions = pendingOptionsRef.current ?? options;
+                const initOptions = pendingOptionsRef.current ??
+                    optionsRef.current;
                 pendingOptionsRef.current = void 0;
 
                 const grid = await Grid.grid(container, initOptions, true);
@@ -124,7 +131,7 @@ export function useGrid<TOptions>({
         initGrid();
 
         return destroyGrid;
-    }, [containerRef, Grid, options]);
+    }, [containerRef, Grid]);
 
     // Effect for options updates - separate from init
     useEffect(() => {
