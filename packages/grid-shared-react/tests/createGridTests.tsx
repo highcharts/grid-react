@@ -7,6 +7,7 @@ import {
 import { describe, it, expect, vi } from 'vitest';
 import { GridProps, GridRefHandle } from '../src/components/BaseGrid';
 import { GridInstance } from '../src/hooks/useGrid';
+import { Data } from '../src/components/options/data/Data';
 
 /**
  * Creates a standard test suite for a Grid component.
@@ -155,6 +156,72 @@ export function createGridTests<
             unmount();
 
             expect(destroySpy).toHaveBeenCalledTimes(1);
+        });
+
+        // https://github.com/highcharts/grid-react/issues/37
+        it('keeps the grid when the parent re-renders with <Data> children', async () => {
+            const createdGrids: GridInstance<TOptions>[] = [];
+            const onGridReady = (grid: GridInstance<TOptions>) => {
+                createdGrids.push(grid);
+            };
+
+            function TestComponent() {
+                const [, setCount] = useState(0);
+
+                return (
+                    <>
+                        <GridComponent
+                            {...(componentProps as TComponentProps)}
+                            callback={onGridReady}
+                        >
+                            <Data
+                                columns={{
+                                    name: ['Alice', 'Bob'],
+                                    age: [30, 25]
+                                }}
+                            />
+                        </GridComponent>
+                        <button
+                            data-testid="rerender"
+                            onClick={() => setCount((c) => c + 1)}
+                        >
+                            Re-render
+                        </button>
+                    </>
+                );
+            }
+
+            const { getByTestId, container } = render(<TestComponent />);
+
+            await waitFor(() => {
+                expect(createdGrids).toHaveLength(1);
+            });
+
+            const grid = createdGrids[0]!;
+            const destroySpy = vi.spyOn(grid, 'destroy');
+            const firstNames = () => Array.from(
+                container.querySelectorAll('td[data-column-id="name"]')
+            ).map((cell) => cell.textContent);
+
+            await (grid as unknown as {
+                setSorting(sortings: Array<{
+                    columnId: string;
+                    order: 'asc' | 'desc';
+                }>): Promise<void>;
+            }).setSorting([{ columnId: 'name', order: 'desc' }]);
+
+            await waitFor(() => {
+                expect(firstNames()).toEqual(['Bob', 'Alice']);
+            });
+
+            fireEvent.click(getByTestId('rerender'));
+
+            // Give a (wrongly) recreated grid time to finish async init.
+            await new Promise((resolve) => setTimeout(resolve, 100));
+
+            expect(destroySpy).not.toHaveBeenCalled();
+            expect(createdGrids).toHaveLength(1);
+            expect(firstNames()).toEqual(['Bob', 'Alice']);
         });
 
     });

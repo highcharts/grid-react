@@ -7,8 +7,9 @@
  *
  */
 
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useRef, type ReactNode } from 'react';
 import { getChildProps } from '../utils/getChildProps';
+import { optionsEqual } from '../utils/optionsEqual';
 
 export interface OptionsBuildFn<TOptions> {
     (childOptions: Record<string, unknown>, options?: TOptions): TOptions;
@@ -51,11 +52,20 @@ export const useDeclarativeGridOptions: UseDeclarativeGridOptionsFn = (
         () => getColumnKey(childOptions),
         [childOptions]
     );
-    const gridOptions = useMemo(
+    const builtOptions = useMemo(
         () => build(childOptions, options),
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [childOptions, options, ...buildDeps]
     );
+
+    // Child elements are new on every parent render, so the built options
+    // are a new object even when nothing changed. Keep the previous object
+    // in that case, so the grid is not updated and keeps its state (#37).
+    const gridOptionsRef = useRef(builtOptions);
+    if (!optionsEqual(gridOptionsRef.current, builtOptions)) {
+        gridOptionsRef.current = builtOptions;
+    }
+    const gridOptions = gridOptionsRef.current;
 
     return { gridOptions, columnKey };
 };
